@@ -185,7 +185,7 @@ export function useAnnouncementList(): UseAnnouncementListResult {
 
     page,
     pageSize: PAGE_SIZE,
-    total: query.data?.pagination.total ?? 0,
+    total: query.data?.pagination?.total ?? 0,
     setPage,
 
     modal,

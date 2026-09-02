@@ -191,7 +191,7 @@ export function useProductList(): UseProductListResult {
 
     page,
     pageSize: PAGE_SIZE,
-    total: query.data?.pagination.total ?? 0,
+    total: query.data?.pagination?.total ?? 0,
     setPage,
 
     tagOptions: tagsQuery.data?.items ?? [],

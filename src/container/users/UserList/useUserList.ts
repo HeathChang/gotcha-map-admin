@@ -104,7 +104,7 @@ export function useUserList(): UseUserListResult {
 
     page,
     pageSize: PAGE_SIZE,
-    total: query.data?.pagination.total ?? 0,
+    total: query.data?.pagination?.total ?? 0,
     setPage,
 
     selected,
