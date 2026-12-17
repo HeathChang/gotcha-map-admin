@@ -16,7 +16,7 @@
     "clsx": "^2.1.1",
     "dayjs": "1.11.19",
     "next": "14.2.35",
-    "null_ong2-design-system": "^0.4.0",
+    "null_ong2-design-system": "^0.4.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-hook-form": "^7.54.2",
