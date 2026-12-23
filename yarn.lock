@@ -2265,10 +2265,10 @@ normalize-range@^0.1.2:
   resolved "https://registry.yarnpkg.com/normalize-range/-/normalize-range-0.1.2.tgz#2d10c06bdfd312ea9777695a4d28439456b75942"
   integrity sha512-bdok/XvKII3nUpklnV6P2hxtMNrCboOjAcyBuQnWEhO665FwrSNRxU+AqpsyvO6LgGYPspN+lu5CLtw4jPRKNA==
 
-null_ong2-design-system@^0.4.1:
-  version "0.4.1"
-  resolved "https://registry.yarnpkg.com/null_ong2-design-system/-/null_ong2-design-system-0.4.1.tgz#c692adb94b219b68c22c365781b6331d6e317994"
-  integrity sha512-bZE5k04HW4WGYBfyeO9Nj6dpluc36i2SpZ3A2zC9eXoUNM+eu36/0Bwfc/RpAWfE+c/hpQkAsDkp6yrIHyV0qg==
+null_ong2-design-system@^0.4.2:
+  version "0.4.2"
+  resolved "https://registry.yarnpkg.com/null_ong2-design-system/-/null_ong2-design-system-0.4.2.tgz#7900f40bf9b7958d049b952fa2777c15ab8684cc"
+  integrity sha512-FcBBfSwdA29zjBWpt/lDxNrCwOnylzMiqgcy7fkEQeeMPQ+UcSdhEE71l8AEYTQ+O+3VyrHX45/gLCwh7WNgpA==
   dependencies:
     "@floating-ui/react" "^0.27.19"
 
