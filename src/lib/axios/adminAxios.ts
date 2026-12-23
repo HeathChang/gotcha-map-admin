@@ -48,7 +48,15 @@ export class AdminApiError extends Error {
 }
 
 // 동시에 다수 요청이 401 을 만났을 때 in-flight refresh 를 단일 Promise 로 공유.
+// 결과: 새 세션 = 갱신 성공, null = 서버가 refresh 를 거부함(로그아웃 대상).
+// 네트워크 오류나 5xx 는 reject 한다. 일시 장애로 세션을 지우지 않기 위해서다.
 let refreshPromise: Promise<AdminSession | null> | null = null;
+
+function isRefreshRejected(error: unknown): boolean {
+  if (!axios.isAxiosError(error)) return false;
+  const status = error.response?.status;
+  return status === 401 || status === 403;
+}
 
 function buildRefreshedSession(
   current: AdminSession,
@@ -86,8 +94,9 @@ async function refreshAccess(): Promise<AdminSession | null> {
       const next = buildRefreshedSession(current, body);
       notifySessionUpdate(next);
       return next;
-    } catch {
-      return null;
+    } catch (error) {
+      if (isRefreshRejected(error)) return null;
+      throw error;
     } finally {
       refreshPromise = null;
     }
@@ -129,15 +138,16 @@ function createAdminAxios(): AxiosInstance {
       // 401 + 원본이 refresh 가 아니고 + 아직 재시도 안한 경우 → refresh 후 재시도
       if (status === 401 && original && !original._retried && !isRefreshCall) {
         original._retried = true;
-        const next = await refreshAccess();
+        // undefined = refresh 요청 자체가 실패(네트워크·5xx). 세션은 두고 원래 오류를 던진다.
+        const next = await refreshAccess().catch(() => undefined);
         if (next) {
           const headers = AxiosHeaders.from(original.headers);
           headers.set('Authorization', `Bearer ${next.accessToken}`);
           original.headers = headers;
           return instance.request(original) as Promise<AxiosResponse>;
         }
-        // refresh 실패 → 강제 로그아웃 시그널
-        notifySessionUpdate(null);
+        // 서버가 refresh 를 거부했을 때만 강제 로그아웃 시그널
+        if (next === null) notifySessionUpdate(null);
       }
 
       const message =
