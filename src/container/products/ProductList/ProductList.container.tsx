@@ -5,6 +5,7 @@ import { ProductTable } from '@/ui/products/ProductTable/ProductTable.ui';
 import { ProductForm } from '@/ui/products/ProductForm/ProductForm.ui';
 import { ListStateView } from '@/ui/common/ListStateView/ListStateView.ui';
 import { Pagination } from '@/ui/common/Pagination/Pagination.ui';
+import { BulkImportButton } from '@/container/common/BulkImport/BulkImport.container';
 import { useProductList } from './useProductList';
 
 export function ProductListContainer() {
@@ -52,9 +53,12 @@ export function ProductListContainer() {
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <Button variant="primary" onClick={openCreate}>
-          + 신규 제품
-        </Button>
+        <div className="flex gap-2">
+          <BulkImportButton target="products" />
+          <Button variant="primary" onClick={openCreate}>
+            + 신규 제품
+          </Button>
+        </div>
       </div>
 
       <ListStateView

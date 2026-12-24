@@ -83,6 +83,7 @@ export async function createAdminStore(
       imageUrl: payload.imageUrl ?? null,
       openingHours: payload.openingHours ?? null,
       rating: payload.rating ?? 0,
+      isClosed: false,
       createdAt: now,
       updatedAt: now,
     };

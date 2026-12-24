@@ -9,6 +9,8 @@ export interface AdminStore {
   imageUrl: string | null;
   openingHours: string | null;
   rating: number;
+  /** 문을 닫아 앱에서 숨긴 매장 */
+  isClosed: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -32,7 +34,7 @@ export interface CreateAdminStorePayload {
 }
 
 // PATCH 라 모든 필드 optional. lat/lon 은 짝으로 보내야 한다 (BE 스키마 동일 제약).
-export type UpdateAdminStorePayload = Partial<CreateAdminStorePayload>;
+export type UpdateAdminStorePayload = Partial<CreateAdminStorePayload> & { isClosed?: boolean };
 
 // BE 가 `pagination` 객체로 감싸 응답하므로 별도 응답 타입을 둔다.
 export interface AdminStoreListResponse {

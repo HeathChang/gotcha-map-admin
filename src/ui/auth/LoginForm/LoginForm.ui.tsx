@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -89,6 +90,12 @@ export function LoginForm({
         <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
           {isSubmitting ? '로그인 중…' : '로그인'}
         </Button>
+        <Text size="sm" color="muted">
+          가챠샵 사장님이신가요?{' '}
+          <Link href="/owner-apply" className="text-admin-accent underline">
+            매장 관리자 신청
+          </Link>
+        </Text>
       </Stack>
     </form>
   );

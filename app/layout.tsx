@@ -13,7 +13,9 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ko">
+    // 화면 배경이 밝은 색으로 고정돼 있어 부품도 밝은 테마로 맞춘다.
+    // 지정하지 않으면 디자인 시스템이 기기의 다크 모드를 따라가 흰 배경에 흰 글자가 된다.
+    <html lang="ko" data-theme="light">
       <body>
         <AppProviders>{children}</AppProviders>
       </body>
