@@ -2,7 +2,7 @@
 
 import dayjs from 'dayjs';
 import clsx from 'clsx';
-import { Button, Text } from 'null_ong2-design-system';
+import { Badge, Button, Text } from 'null_ong2-design-system';
 import type { StoreTableProps } from './StoreTable.types';
 
 export function StoreTable({
@@ -10,6 +10,7 @@ export function StoreTable({
   onEdit,
   onDelete,
   onManageProducts,
+  onToggleClosed,
   selectedStoreId,
 }: StoreTableProps) {
   if (stores.length === 0) {
@@ -23,8 +24,8 @@ export function StoreTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-md border border-admin-border bg-admin-surface">
-      <table className="w-full text-left text-sm">
+    <div className="overflow-x-auto rounded-md border border-admin-border bg-admin-surface">
+      <table className="w-full min-w-[960px] text-left text-sm">
         <thead className="border-b border-admin-border bg-gray-50 text-xs text-gray-500">
           <tr>
             <th className="px-4 py-2">이름</th>
@@ -32,7 +33,7 @@ export function StoreTable({
             <th className="w-28 px-4 py-2">위경도</th>
             <th className="w-20 px-4 py-2">평점</th>
             <th className="w-32 px-4 py-2">수정일</th>
-            <th className="w-52 px-4 py-2 text-right">액션</th>
+            <th className="w-72 px-4 py-2 text-right">액션</th>
           </tr>
         </thead>
         <tbody>
@@ -50,6 +51,11 @@ export function StoreTable({
                   <Text size="sm" weight="medium" truncate>
                     {store.name}
                   </Text>
+                  {store.isClosed ? (
+                    <Badge variant="neutral" size="sm">
+                      문 닫음
+                    </Badge>
+                  ) : null}
                 </td>
                 <td className="px-4 py-3">
                   <Text size="sm" color="muted" truncate>
@@ -70,13 +76,16 @@ export function StoreTable({
                   </Text>
                 </td>
                 <td className="px-4 py-3">
-                  <div className="flex justify-end gap-2">
+                  <div className="flex justify-end gap-1 whitespace-nowrap">
                     <Button
                       variant="secondary"
                       size="sm"
                       onClick={() => onManageProducts(store)}
                     >
                       상품·가격
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={() => onToggleClosed(store)}>
+                      {store.isClosed ? '다시 보이기' : '숨기기'}
                     </Button>
                     <Button variant="ghost" size="sm" onClick={() => onEdit(store)}>
                       수정

@@ -7,6 +7,7 @@ import { StoreTable } from '@/ui/stores/StoreTable/StoreTable.ui';
 import { StoreForm } from '@/ui/stores/StoreForm/StoreForm.ui';
 import { ListStateView } from '@/ui/common/ListStateView/ListStateView.ui';
 import { Pagination } from '@/ui/common/Pagination/Pagination.ui';
+import { BulkImportButton } from '@/container/common/BulkImport/BulkImport.container';
 import { useStoreList } from './useStoreList';
 
 export function StoreListContainer() {
@@ -28,6 +29,7 @@ export function StoreListContainer() {
     isSubmitting,
     requestDelete,
     isDeleting,
+    toggleClosed,
   } = useStoreList();
 
   const router = useRouter();
@@ -56,9 +58,12 @@ export function StoreListContainer() {
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <Button variant="primary" onClick={openCreate}>
-          + 신규 매장
-        </Button>
+        <div className="flex gap-2">
+          <BulkImportButton target="stores" />
+          <Button variant="primary" onClick={openCreate}>
+            + 신규 매장
+          </Button>
+        </div>
       </div>
 
       <ListStateView
@@ -70,6 +75,7 @@ export function StoreListContainer() {
           stores={stores}
           onEdit={openEdit}
           onDelete={requestDelete}
+          onToggleClosed={toggleClosed}
           onManageProducts={handleManageProducts}
           selectedStoreId={selectedStoreId}
         />

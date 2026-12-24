@@ -43,6 +43,7 @@ interface UseStoreListResult {
   isSubmitting: boolean;
 
   requestDelete: (store: AdminStore) => void;
+  toggleClosed: (store: AdminStore) => void;
   isDeleting: boolean;
 }
 
@@ -159,5 +160,7 @@ export function useStoreList(): UseStoreListResult {
 
     requestDelete,
     isDeleting: deleteMutation.isPending,
+    toggleClosed: (store) =>
+      updateMutation.mutate({ storeId: store.storeId, payload: { isClosed: !store.isClosed } }),
   };
 }
